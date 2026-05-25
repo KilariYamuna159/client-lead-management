@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Client Lead Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<div id="notification">
+    Action Successful
+</div>
+
+<body>
+    <div class="sidebar">
+
+    <h2>Mini CRM</h2>
+
+    <ul>
+
+        <li>Dashboard</li>
+
+        <li>Leads</li>
+
+        <li>Analytics</li>
+
+        <li>Settings</li>
+
+        <li>Logout</li>
+
+    </ul>
+
+</div>
+
+    <div class="main-content">
+        <div class="container">
+
+        <h1>Client Lead Management System</h1>
+        <button id="darkModeBtn">
+    Toggle Dark Mode
+</button>
+        <div class="stats">
+
+    <div class="card">
+        <h2 id="totalLeads">0</h2>
+        <p>Total Leads</p>
+    </div>
+
+    <div class="card">
+        <h2 id="interestedLeads">0</h2>
+        <p>Interested</p>
+    </div>
+
+    <div class="card">
+        <h2 id="followLeads">0</h2>
+        <p>Follow Up</p>
+    </div>
+
+</div>
+
+        <!-- Form -->
+
+        <div class="form-section">
+
+            <input type="text"
+            id="clientName"
+            placeholder="Client Name">
+
+            <input type="text"
+            id="companyName"
+            placeholder="Company Name">
+
+            <input type="email"
+            id="email"
+            placeholder="Email">
+
+            <input type="text"
+            id="phone"
+            placeholder="Phone Number">
+
+            <select id="status">
+
+                <option value="New Lead">
+                    New Lead
+                </option>
+
+                <option value="Interested">
+                    Interested
+                </option>
+
+                <option value="Follow Up">
+                    Follow Up
+                </option>
+
+            </select>
+
+            <button onclick="addLead()">
+                Add Lead
+            </button>
+
+        </div>
+
+        <!-- Search -->
+
+        <input type="text"
+        id="search"
+        placeholder="Search Client"
+        onkeyup="searchLead()">
+        <button onclick="exportPDF()">
+    Export Leads PDF
+</button>
+
+        <!-- Leads -->
+
+        <div id="lead-list">
+
+        </div>
+
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="script.js"></script>
+    </div>
+    <div class="chart-container">
+
+    <canvas id="leadChart"></canvas>
+
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+
+</html>
